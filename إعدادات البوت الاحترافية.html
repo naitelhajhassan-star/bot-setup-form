@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تجهيز بيانات البوت</title>
+    <style>
+        :root { --primary-color: #25D366; }
+        body { font-family: sans-serif; background: linear-gradient(180deg, #0a0f1e 0%, #1b3a57 50%, #2a3b4f 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; color: white; padding: 20px; }
+        form { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; width: 100%; max-width: 500px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        .hint { font-size: 0.8em; color: #a0c4ff; margin-bottom: 5px; display: block; font-style: italic; }
+        input, textarea, select { width: 100%; padding: 12px; margin-top: 5px; border: none; border-radius: 8px; background: rgba(255, 255, 255, 0.15); color: white; box-sizing: border-box; }
+        button { margin-top: 25px; width: 100%; padding: 14px; background-color: var(--primary-color); border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; color: white; }
+    </style>
+</head>
+<body>
+
+<form id="botForm">
+    <h2 style="text-align: center;">إعدادات البوت الاحترافية</h2>
+    <span class="hint" style="text-align: center;">يمكنك تعبئة البيانات باللغة العربية أو الفرنسية.</span>
+
+    <label>اسم المشروع:</label>
+    <input type="text" id="business_name" required>
+
+    <label>المنتجات/الخدمات:</label>
+    <textarea id="products" required></textarea>
+
+    <label>مناطق التوصيل (اختياري):</label>
+    <span class="hint">مثال: الدار البيضاء، الرباط...</span>
+    <input type="text" id="delivery_areas">
+
+    <label>سعر التوصيل (اختياري):</label>
+    <span class="hint">مثال: 20 درهم، أو مجاني...</span>
+    <input type="text" id="delivery_price">
+
+    <label>طرق الدفع:</label>
+    <input type="text" id="payment_methods" required>
+
+    <label>ساعات العمل:</label>
+    <input type="text" id="working_hours" required>
+
+    <label>اللغة المفضلة للبوت:</label>
+    <select id="language" style="color: black;">
+        <option value="دارجة وفرنسية">دارجة وفرنسية</option>
+        <option value="دارجة فقط">دارجة فقط</option>
+        <option value="عربية فصحى">عربية فصحى</option>
+    </select>
+
+    <label>أهم 3 أسئلة وأجوبتها:</label>
+    <textarea id="faq" required></textarea>
+
+    <label>التعامل مع المشاكل:</label>
+    <textarea id="complaints" required></textarea>
+
+    <label>متى يتم التحويل للبشر:</label>
+    <span class="hint">حالات الطوارئ أو الشكاوى المعقدة.</span>
+    <textarea id="human_handoff" required></textarea>
+
+    <button type="button" onclick="sendToWhatsApp()">طلب إعداد البوت</button>
+</form>
+
+<script>
+function sendToWhatsApp() {
+    const phone = "212626920951";
+    
+    // تنسيق الرسالة بشكل تقرير احترافي
+    const msg = `📋 *طلب إعداد نظام بوت ذكي جديد*
+    ──────────────────
+    🏢 *معلومات العمل:*
+    - اسم المشروع: ${document.getElementById('business_name').value}
+    - الخدمات: ${document.getElementById('products').value}
+    
+    🚚 *الخدمات اللوجستية:*
+    - مناطق التوصيل: ${document.getElementById('delivery_areas').value || 'غير محدد'}
+    - تكلفة التوصيل: ${document.getElementById('delivery_price').value || 'غير محدد'}
+    
+    💳 *التفاصيل التشغيلية:*
+    - طرق الدفع: ${document.getElementById('payment_methods').value}
+    - ساعات العمل: ${document.getElementById('working_hours').value}
+    - اللغة المطلوبة: ${document.getElementById('language').value}
+    
+    🤖 *قواعد التدريب (الذكاء الاصطناعي):*
+    - أهم الأسئلة والأجوبة: ${document.getElementById('faq').value}
+    - التعامل مع المشاكل: ${document.getElementById('complaints').value}
+    - معايير التحويل للبشر: ${document.getElementById('human_handoff').value}
+    ──────────────────
+    *تم إرسال هذا الطلب عبر نموذج التجهيز الذكي.*`;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
